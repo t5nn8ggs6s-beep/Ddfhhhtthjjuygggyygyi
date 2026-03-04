@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jangless - Заработок от $70 за 40 минут</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        body {
+            background: #f5f7fa;
+            color: #1e293b;
+        }
+        
+        .header {
+            background: white;
+            padding: 16px 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+        
+        .support {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 8px 16px;
+            border-radius: 40px;
+        }
+        
+        .support span {
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        .support a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            padding: 32px 24px;
+            background: white;
+            margin: 24px;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .hero {
+            background: white;
+            border-radius: 32px;
+            padding: 48px 32px;
+            text-align: center;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+        
+        .hero h1 {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+        
+        .price-box {
+            background: #f0f9ff;
+            border-radius: 60px;
+            padding: 24px 40px;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+        
+        .price {
+            font-size: 48px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+        
+        .price small {
+            font-size: 20px;
+            color: #64748b;
+            font-weight: 400;
+        }
+        
+        .time {
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 32px;
+        }
+        
+        .cta-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 18px 56px;
+            font-size: 20px;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+        
+        .cta-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.3);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        
+        .feature {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+        
+        .feature:hover {
+            transform: translateY(-4px);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        
+        .feature h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+        
+        .feature p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .bot-info {
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        
+        .bot-info-content {
+            flex: 1;
+            min-width: 280px;
+        }
+        
+        .bot-info-content h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1e293b;
+        }
+        
+        .bot-info-content p {
+            color: #64748b;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .bot-link {
+            background: #f8fafc;
+            padding: 16px 24px;
+            border-radius: 16px;
+            display: inline-block;
+        }
+        
+        .bot-link span {
+            color: #64748b;
+            margin-right: 8px;
+        }
+        
+        .bot-link code {
+            background: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            color: #2563eb;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .bot-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: 700;
+            box-shadow: 0 20px 30px rgba(37, 99, 235, 0.2);
+        }
+        
+        .steps {
+            background: white;
+            border-radius: 32px;
+            padding: 48px 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+        
+        .steps h2 {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+            color: #1e293b;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 56px;
+            height: 56px;
+            background: #2563eb;
+            color: white;
+            border-radius: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .step h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+        
+        .step p {
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        .reviews {
+            background: white;
+            border-radius: 32px;
+            padding: 48px 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+        
+        .reviews h2 {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1e293b;
+        }
+        
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        
+        .review-card {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 24px;
+            transition: transform 0.2s;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 48px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .review-info {
+            flex: 1;
+        }
+        
+        .review-name {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+        
+        .review-date {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+        
+        .review-text {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        
+        .review-rating {
+            color: #fbbf24;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .review-amount {
+            color: #10b981;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .top-workers {
+            background: white;
+            border-radius: 32px;
+            padding: 48px 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+        
+        .top-workers h2 {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1e293b;
+        }
+        
+        .workers-list {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .worker-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .worker-rank {
+            width: 40px;
+            height: 40px;
+            background: #2563eb;
+            color: white;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 16px;
+            font-size: 16px;
+        }
+        
+        .worker-info {
+            flex: 1;
+        }
+        
+        .worker-name {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+        
+        .worker-stats {
+            color: #64748b;
+            font-size: 13px;
+        }
+        
+        .worker-earned {
+            font-weight: 700;
+            color: #10b981;
+            font-size: 18px;
+        }
+        
+        .footer {
+            background: white;
+            border-radius: 32px 32px 0 0;
+            padding: 32px;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 40px;
+        }
+        
+        .footer a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .price {
+                font-size: 40px;
+            }
+            
+            .stats {
+                gap: 24px;
+            }
+            
+            .stat-number {
+                font-size: 28px;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .bot-info {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">💵 Jangless</div>
+        <div class="support">
+            <span>Поддержка:</span>
+            <a href="https://t.me/fullworko" target="_blank">@fullworko</a>
+        </div>
+    </div>
+    
+    <div class="stats">
+        <div class="stat-item">
+            <div class="stat-number" id="usersCount">15,234</div>
+            <div class="stat-label">всего работников</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" id="workersCount">8,791</div>
+            <div class="stat-label">сейчас онлайн</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" id="paidCount">$3.24M</div>
+            <div class="stat-label">выплачено</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" id="ratingCount">4.98</div>
+            <div class="stat-label">рейтинг</div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="hero">
+            <h1>💰 Зарабатывай от $70 за 40 минут</h1>
+            <p>Работа на дому без вложений. Мгновенные выплаты по всему миру</p>
+            
+            <div class="price-box">
+                <div class="price">$70–100 <small>за 40 мин</small></div>
+            </div>
+            
+            <div class="time">⚡ Выплаты каждый день | Работай из любой точки мира</div>
+            
+            <a href="https://t.me/jangless_bot" target="_blank" class="cta-button">🚀 Перейти в бота @jangless_bot</a>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">⏱️</div>
+                <h3>40 минут в день</h3>
+                <p>Всего 40 минут и $70–100 уже твои</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💳</div>
+                <h3>Мгновенные выплаты</h3>
+                <p>Деньги сразу на карту или крипту</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🌍</div>
+                <h3>Из любой точки</h3>
+                <p>Работай где удобно, нужен только интернет</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <h3>Без опыта</h3>
+                <p>Всему научим, нужен только Telegram</p>
+            </div>
+        </div>
+        
+        <div class="bot-info">
+            <div class="bot-info-content">
+                <h3>Наш бот — @jangless_bot</h3>
+                <p>Переходи в бота, проходи верификацию и получай первое задание уже сегодня. Работай на доллары из дома.</p>
+                <div class="bot-link">
+                    <span>Бот:</span>
+                    <code>@jangless_bot</code>
+                </div>
+            </div>
+            <div class="bot-avatar">
+                J
+            </div>
+        </div>
+        
+        <div class="steps">
+            <h2>Как начать зарабатывать доллары</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Перейди в бота</h3>
+                    <p>Нажми кнопку выше и запусти @jangless_bot</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Пройди верификацию</h3>
+                    <p>40 минут и ты в команде</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Получи задание</h3>
+                    <p>Админ выдаст задание лично</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Выведи $</h3>
+                    <p>Мгновенно на карту</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="reviews">
+            <h2>⭐ Отзывы наших работников</h2>
+            <div class="reviews-grid" id="reviewsGrid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">А</div>
+                        <div class="review-info">
+                            <div class="review-name">Александр</div>
+                            <div class="review-date">5 минут назад</div>
+                        </div>
+                    </div>
+                    <div class="review-text">Реально работает! За 40 минут получил $85 на карту 🔥</div>
+                    <div class="review-rating">★★★★★</div>
+                    <div class="review-amount">+$85</div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">Е</div>
+                        <div class="review-info">
+                            <div class="review-name">Елена</div>
+                            <div class="review-date">12 минут назад</div>
+                        </div>
+                    </div>
+                    <div class="review-text">Второй день работаю, уже $250. Всё честно, выплачивают сразу</div>
+                    <div class="review-rating">★★★★★</div>
+                    <div class="review-amount">+$250</div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">Д</div>
+                        <div class="review-info">
+                            <div class="review-name">Дмитрий</div>
+                            <div class="review-date">18 минут назад</div>
+                        </div>
+                    </div>
+                    <div class="review-text">Сначала не верил, но выплатили $100 за 40 минут. Друзьям советую</div>
+                    <div class="review-rating">★★★★★</div>
+                    <div class="review-amount">+$100</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="top-workers">
+            <h2>🏆 Топ работников недели</h2>
+            <div class="workers-list">
+                <div class="worker-item">
+                    <div class="worker-rank">1</div>
+                    <div class="worker-info">
+                        <div class="worker-name">Иван Петров</div>
+                        <div class="worker-stats">87 заданий</div>
+                    </div>
+                    <div class="worker-earned">$5,450</div>
+                </div>
+                <div class="worker-item">
+                    <div class="worker-rank">2</div>
+                    <div class="worker-info">
+                        <div class="worker-name">Елена Соколова</div>
+                        <div class="worker-stats">76 заданий</div>
+                    </div>
+                    <div class="worker-earned">$4,820</div>
+                </div>
+                <div class="worker-item">
+                    <div class="worker-rank">3</div>
+                    <div class="worker-info">
+                        <div class="worker-name">Дмитрий Волков</div>
+                        <div class="worker-stats">65 заданий</div>
+                    </div>
+                    <div class="worker-earned">$4,150</div>
+                </div>
+                <div class="worker-item">
+                    <div class="worker-rank">4</div>
+                    <div class="worker-info">
+                        <div class="worker-name">Анна Морозова</div>
+                        <div class="worker-stats">58 заданий</div>
+                    </div>
+                    <div class="worker-earned">$3,720</div>
+                </div>
+                <div class="worker-item">
+                    <div class="worker-rank">5</div>
+                    <div class="worker-info">
+                        <div class="worker-name">Павел Новиков</div>
+                        <div class="worker-stats">52 задания</div>
+                    </div>
+                    <div class="worker-earned">$3,350</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 Jangless — Заработок в долларах для всех</p>
+            <p>Бот: <a href="https://t.me/jangless_bot" target="_blank">@jangless_bot</a> | Поддержка: <a href="https://t.me/fullworko" target="_blank">@fullworko</a></p>
+            <div class="footer-links">
+                <span>15,000+ работников</span>
+                <span>•</span>
+                <span>8,000+ онлайн</span>
+                <span>•</span>
+                <span>4.98 ★</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function animateValue(element, start, end, duration, isMoney = false) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                let value = Math.floor(progress * (end - start) + start);
+                if (isMoney) {
+                    if (value >= 1000000) {
+                        element.textContent = '$' + (value / 1000000).toFixed(2) + 'M';
+                    } else {
+                        element.textContent = '$' + value.toLocaleString();
+                    }
+                } else {
+                    element.textContent = value.toLocaleString();
+                }
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    if (isMoney) {
+                        if (end >= 1000000) {
+                            element.textContent = '$' + (end / 1000000).toFixed(2) + 'M';
+                        } else {
+                            element.textContent = '$' + end.toLocaleString();
+                        }
+                    } else {
+                        element.textContent = end.toLocaleString();
+                    }
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        function updateStats() {
+            const usersEl = document.getElementById('usersCount');
+            let users = parseInt(usersEl.textContent.replace(/,/g, ''));
+            users += Math.floor(Math.random() * 3) + 1;
+            usersEl.textContent = users.toLocaleString();
+            
+            const workersEl = document.getElementById('workersCount');
+            let workers = parseInt(workersEl.textContent.replace(/,/g, ''));
+            workers += Math.floor(Math.random() * 2);
+            workersEl.textContent = workers.toLocaleString();
+            
+            const paidEl = document.getElementById('paidCount');
+            let paidText = paidEl.textContent;
+            let paid = 0;
+            if (paidText.includes('M')) {
+                paid = parseFloat(paidText.replace('$', '').replace('M', '')) * 1000000;
+            } else {
+                paid = parseInt(paidText.replace(/[$,]/g, ''));
+            }
+            paid += Math.floor(Math.random() * 5000) + 1000;
+            
+            if (paid >= 1000000) {
+                paidEl.textContent = '$' + (paid / 1000000).toFixed(2) + 'M';
+            } else {
+                paidEl.textContent = '$' + paid.toLocaleString();
+            }
+        }
+        
+        window.onload = function() {
+            animateValue(document.getElementById('usersCount'), 15000, 15234, 2000);
+            animateValue(document.getElementById('workersCount'), 8500, 8791, 2000);
+            animateValue(document.getElementById('paidCount'), 3200000, 3245892, 2000, true);
+            
+            setInterval(updateStats, 10000);
+        };
+        
+        setInterval(() => {
+            const reviewsGrid = document.getElementById('reviewsGrid');
+            const names = ['Иван', 'Анна', 'Павел', 'Наталья', 'Артем', 'Виктория', 'Максим', 'Кристина', 'Сергей', 'Ольга'];
+            const texts = [
+                'Только начал, уже $70 заработал!',
+                'Всё выплатили в долларах, спасибо!',
+                'Лучший способ заработка в США',
+                'Друзьям посоветовал, тоже довольны',
+                'Верификация быстро, деньги сразу',
+                'За неделю $1500 заработал',
+                'Реально работает, всем советую'
+            ];
+            const amounts = ['+$70', '+$85', '+$100', '+$90', '+$80', '+$95'];
+            
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            const randomText = texts[Math.floor(Math.random() * texts.length)];
+            const randomAmount = amounts[Math.floor(Math.random() * amounts.length)];
+            const randomAvatar = randomName[0];
+            
+            const minutes = Math.floor(Math.random() * 30) + 1;
+            const dateText = minutes + ' ' + ['минут', 'минуты', 'минут'][Math.min(2, Math.floor(minutes / 10) === 1 ? 0 : [2, 0, 1, 1, 1][minutes % 10] || 2)];
+            
+            const newReview = document.createElement('div');
+            newReview.className = 'review-card';
+            newReview.innerHTML = `
+                <div class="review-header">
+                    <div class="review-avatar">${randomAvatar}</div>
+                    <div class="review-info">
+                        <div class="review-name">${randomName}</div>
+                        <div class="review-date">${minutes} ${dateText} назад</div>
+                    </div>
+                </div>
+                <div class="review-text">${randomText}</div>
+                <div class="review-rating">★★★★★</div>
+                <div class="review-amount">${randomAmount}</div>
+            `;
+            
+            reviewsGrid.insertBefore(newReview, reviewsGrid.firstChild);
+            
+            if (reviewsGrid.children.length > 9) {
+                reviewsGrid.removeChild(reviewsGrid.lastChild);
+            }
+        }, 25000);
+    </script>
+</body>
+</html>
